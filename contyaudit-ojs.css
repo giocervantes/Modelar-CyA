@@ -1,0 +1,629 @@
+/*:root {
+    --uba-blue: #004b87;
+    --uba-dark: #003366;
+    --uba-accent: #1a6fa8;
+    --uba-orange: #d35f0e;
+    --text-main: #222222;
+    --text-muted: #555555;
+    --bg-light: #f4f6f9;
+    --border-color: #dce2e8;
+}*/
+
+:root {
+    --uba-blue: #d35f0e;      /* Antes #004b87 — pasa a naranja institucional en bordes, tablas y botón */
+    --uba-dark: #2b2b2b;      /* Antes #003366 — pasa a gris carbón en títulos principales */
+    --uba-accent: #b84d06;    /* Antes #1a6fa8 — pasa a naranja oscuro en DOI y enlaces */
+    --uba-orange: #d35f0e;    /* Se mantiene igual */
+    --text-main: #222222;
+    --text-muted: #555555;
+    --bg-light: #faf6f2;      /* Antes #f4f6f9 — fondo cálido suave para tarjetas y meta-box */
+    --border-color: #e3dcd5;  /* Antes #dce2e8 — borde neutro cálido */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-main);
+    background-color: #eaedf0;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   Encabezado Institucional OJS (Naranja + Logo derecha)
+   ========================================================= */
+.ojs-site-header {
+    background-color: var(--uba-orange);
+    width: 100%;
+    padding: 28px 36px;
+    border-bottom: 1px solid #b5500b;
+    font-family: 'Noto Sans', Arial, Helvetica, sans-serif;
+}
+
+.ojs-header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+#nombre-revista {
+    color: #ffffff;
+}
+
+#nombre-revista h1 {
+    margin: 0 0 18px 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+#nombre-revista h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+#nombre-revista h4:last-child {
+    margin-bottom: 0;
+}
+
+.ojs-site-header .logo {
+    background-color: #ffffff;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* Tamaño de imagen */
+.ojs-site-header .logo img {
+    width: 155px;
+    max-width: 155px;
+    height: auto;
+    display: block;
+}
+
+/* =========================================================
+   Barra de navegación gris OJS (alineada a la izquierda)
+   ========================================================= */
+/*.ojs-header-bar {
+    background-color: #a5a8ac;
+    width: 100%;
+    padding: 12px 36px;
+    font-family: 'Noto Sans', Arial, Helvetica, sans-serif;
+    border-top: 1px solid #8c8f93;
+}*/
+
+.ojs-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+    font-size: 0.95rem;
+}
+
+/*.ojs-header-bar a {
+    color: #551a8b;
+    text-decoration: underline;
+    font-weight: 400;
+    transition: opacity 0.15s ease;
+}
+
+.ojs-header-bar a:hover {
+    opacity: 0.75;
+}
+
+.ojs-nav-sep {
+    color: #111111;
+    font-weight: 400;
+    user-select: none;
+}*/
+
+.ojs-header-bar {
+    background-color: #a5a8ac;
+    width: 100%;
+    padding: 12px 36px;
+    font-family: 'Noto Sans', Arial, Helvetica, sans-serif;
+    border-top: 1px solid #8c8f93;
+}
+
+.ojs-header-bar a {
+    color: #1f1f1f;              /* Reemplaza el violeta azulado */
+    text-decoration: none;       /* Sin subrayado fijo */
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+
+.ojs-header-bar a:hover {
+    color: #9e4204;              /* Naranja oscuro al pasar el mouse */
+    text-decoration: underline;
+}
+
+.ojs-nav-sep {
+    color: #444444;
+}
+
+
+
+
+
+/* =========================================================
+   Layout Principal (Sidebar + Artículo)
+   ========================================================= */
+.galley-wrapper {
+    max-width: 1180px;
+    margin: 28px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.galley-sidebar {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 20px;
+    position: sticky;
+    top: 22px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--uba-blue);
+    border-bottom: 2px solid var(--uba-blue);
+    padding-bottom: 6px;
+    margin: 0 0 12px 0;
+}
+
+.toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px 0;
+}
+
+.toc-list li {
+    margin-bottom: 8px;
+    font-size: 0.84rem;
+    line-height: 1.35;
+}
+
+.toc-list a {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: block;
+    padding: 3px 6px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+}
+
+.toc-list a:hover {
+    color: var(--uba-blue);
+    border-left-color: var(--uba-blue);
+    background-color: var(--bg-light);
+}
+
+.meta-box {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background-color: var(--bg-light);
+    padding: 12px;
+    border-radius: 4px;
+    border-left: 3px solid var(--uba-blue);
+}
+
+.meta-box p {
+    margin: 0 0 6px 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.meta-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   Contenedor del Artículo
+   ========================================================= */
+.article-container {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 44px 52px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.article-header {
+    margin-bottom: 30px;
+}
+
+.article-doi {
+    font-size: 0.82rem;
+    color: var(--uba-accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
+
+.article-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--uba-dark);
+    line-height: 1.25;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+}
+
+.article-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--uba-blue);
+    line-height: 1.35;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+}
+
+.article-title-en {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0 0 22px 0;
+}
+
+.author-card {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--uba-blue);
+    padding: 16px 20px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+}
+
+.author-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--uba-dark);
+    margin: 0 0 4px 0;
+}
+
+.author-email a {
+    color: var(--uba-accent);
+    text-decoration: none;
+    font-size: 0.88rem;
+}
+
+.author-email a:hover {
+    text-decoration: underline;
+}
+
+.author-affiliation {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.publication-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: #fafafa;
+    border: 1px solid #e6e6e6;
+    padding: 8px 14px;
+    border-radius: 3px;
+}
+
+.publication-dates span strong {
+    color: var(--text-main);
+}
+
+.abstract-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 28px 0 34px 0;
+    padding: 22px 26px;
+    background-color: #f9fbfd;
+    border: 1px solid #d5e2ee;
+    border-radius: 4px;
+}
+
+.abstract-block h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--uba-blue);
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.03em;
+}
+
+.abstract-block p {
+    font-size: 0.94rem;
+    text-align: justify;
+    margin: 0 0 10px 0;
+}
+
+.keywords-line {
+    font-size: 0.88rem;
+    color: var(--text-main);
+    margin-top: 8px;
+}
+
+.keywords-line strong {
+    color: var(--uba-dark);
+}
+
+.article-body h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--uba-dark);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+    margin: 34px 0 16px 0;
+}
+
+.article-body p {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 1.02rem;
+    text-align: justify;
+    margin: 0 0 15px 0;
+    color: #242424;
+}
+
+.article-body ul,
+.article-body ol {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 1.01rem;
+    margin: 12px 0 18px 24px;
+    padding: 0;
+}
+
+.article-body li {
+    margin-bottom: 8px;
+    text-align: justify;
+}
+
+/* Tablas académicas */
+.table-wrapper {
+    margin: 28px 0;
+    overflow-x: auto;
+}
+
+.table-caption {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--uba-dark);
+    margin-bottom: 10px;
+}
+
+table.academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.87rem;
+    background-color: #ffffff;
+}
+
+table.academic-table th,
+table.academic-table td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+table.academic-table thead th,
+table.academic-table tr.sub-header td {
+    background-color: var(--uba-blue);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+table.academic-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/*table.academic-table tr.total-row td {
+    background-color: #e6eef6;
+    font-weight: 700;
+    color: var(--uba-dark);
+}*/
+
+table.academic-table tr.total-row td {
+    background-color: #f9eadf; /* Reemplaza el celeste #e6eef6 */
+    font-weight: 700;
+    color: var(--uba-dark);
+}
+
+
+
+.table-source {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.cuadro-box {
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid var(--uba-blue);
+    background-color: #fafbfd;
+    padding: 18px 22px;
+    margin: 26px 0;
+    border-radius: 3px;
+}
+
+.cuadro-box p {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.references-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+}
+
+.references-list li {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.9rem;
+    padding-left: 28px;
+    text-indent: -28px;
+    margin-bottom: 12px;
+    color: #333333;
+    word-break: break-word;
+}
+
+.references-list a {
+    color: var(--uba-accent);
+    text-decoration: none;
+}
+
+.references-list a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   Pie de Página Institucional y Botón Ir al inicio
+   ========================================================= */
+.ojs-footer {
+    max-width: 1180px;
+    margin: 0 auto 36px auto;
+    padding: 22px 28px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--uba-blue);
+    border-radius: 4px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.ojs-footer p {
+    margin: 0 0 8px 0;
+}
+
+.ojs-footer p:last-child {
+    margin-bottom: 0;
+}
+
+.ojs-footer a {
+    color: var(--uba-accent);
+    text-decoration: none;
+}
+
+.ojs-footer a:hover {
+    text-decoration: underline;
+}
+
+#myBtn {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 28px;
+    z-index: 999;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    outline: none;
+    background-color: var(--uba-blue);
+    color: #ffffff;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+#myBtn:hover {
+    background-color: var(--uba-dark);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 920px) {
+    .galley-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .galley-sidebar {
+        position: static;
+    }
+    .article-container {
+        padding: 28px 22px;
+    }
+}
+
+/*@media (max-width: 768px) {
+    .ojs-site-header {
+        padding: 20px;
+    }
+    .ojs-header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .ojs-header-bar {
+        padding: 12px 20px;
+    }
+    .ojs-nav-container {
+        gap: 12px;
+    }
+}*/
+
+@media (max-width: 768px) {
+    .ojs-site-header {
+        padding: 20px;
+    }
+    .ojs-header-container {
+        flex-direction: column;
+        align-items: center;     /* Centra el bloque de texto y el logo */
+        text-align: center;      /* Centra los textos dentro de #nombre-revista */
+        gap: 16px;
+    }
+    .ojs-header-bar {
+        padding: 12px 20px;
+    }
+    .ojs-nav-container {
+        justify-content: center; /* Centra los enlaces del navbar */
+        gap: 12px;
+    }
+}
