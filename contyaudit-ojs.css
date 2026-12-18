@@ -170,22 +170,14 @@ body {
 /* =========================================================
    Layout Principal (Sidebar + Artículo)
    ========================================================= */
-/*.galley-wrapper {
-    max-width: 1180px;
+.galley-wrapper {
+    max-width: 1380px;
     margin: 28px auto;
     padding: 0 16px;
     display: grid;
     grid-template-columns: 270px 1fr;
     gap: 24px;
     align-items: start;
-}*/
-
-.galley-wrapper {
-    max-width: 96%;         /* O usar 1400px / 1440px en lugar de un ancho fijo más chico */
-    margin: 20px auto;      /* Reduce el espacio vertical con el navbar */
-    padding: 0 16px;
-    gap: 20px;              /* Acerca el sumario al contenido principal */
-    align-items: flex-start;
 }
 
 .galley-sidebar {
